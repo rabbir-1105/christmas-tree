@@ -1,0 +1,149 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body {
+  width: 100%;
+  min-height: 100%;
+}
+
+body {
+  min-height: 100vh;
+  min-height: 100svh;
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+  background: radial-gradient(ellipse at center, #06120a 0%, #010302 72%);
+  font-family: Arial, sans-serif;
+}
+
+.tree-container {
+  position: relative;
+  z-index: 2;
+  width: min(94vw, 470px);
+  height: min(92svh, 760px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.star {
+  position: relative;
+  z-index: 5;
+  margin-bottom: -3px;
+  color: #fff45c;
+  font-size: clamp(42px, 9vw, 62px);
+  line-height: 1;
+  text-shadow: 0 0 9px #fff86a, 0 0 22px #ffed35, 0 0 42px #ff9d00;
+  animation: starPulse 1.4s ease-in-out infinite alternate;
+}
+
+.tree {
+  position: relative;
+  width: min(72vw, 365px);
+  height: min(57vh, 420px);
+  min-height: 230px;
+  overflow: hidden;
+  clip-path: polygon(50% 0, 100% 100%, 0 100%);
+  background: linear-gradient(110deg, #08712b, #0b8435 52%, #066326);
+  filter: drop-shadow(0 0 16px rgba(0, 255, 85, .3));
+}
+
+.trunk {
+  width: clamp(38px, 9vw, 60px);
+  height: clamp(48px, 10vh, 75px);
+  flex: 0 0 auto;
+  margin-top: 0;
+  background: linear-gradient(90deg, #51270f, #a7662f 48%, #54270f);
+  box-shadow: 0 0 13px rgba(255, 135, 40, .15);
+}
+
+.light {
+  position: absolute;
+  z-index: 3;
+  width: var(--size, 9px);
+  height: var(--size, 9px);
+  border-radius: 50%;
+  background: var(--bulb-color, #fff);
+  box-shadow:
+        0 0 2px var(--bulb-color),
+        0 0 5px var(--bulb-color);
+
+    animation: bulbBlink var(--duration, 1.3s)
+               ease-in-out infinite alternate;
+
+    animation-delay: var(--delay, 0s);
+}
+
+.message {
+  margin-top: clamp(16px, 3vh, 25px);
+  color: #ffe9c7;
+  font-size: clamp(24px, 6.5vw, 42px);
+  line-height: 1.15;
+  text-align: center;
+  white-space: nowrap;
+  text-shadow: 0 0 9px #ff392b, 0 0 22px rgba(255, 35, 25, .65);
+  animation: messageGlow 1.8s ease-in-out infinite alternate;
+}
+
+#snow-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 4;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.snowflake {
+  position: absolute;
+  top: -25px;
+  color: #fff;
+  user-select: none;
+  will-change: transform;
+}
+
+@keyframes bulbBlink {
+  from { opacity: .28; transform: scale(.72); filter: brightness(.75); }
+  to { opacity: 1; transform: scale(1.22); filter: brightness(1.4); }
+}
+
+@keyframes starPulse {
+  from { transform: scale(.94); filter: brightness(.9); }
+  to { transform: scale(1.1); filter: brightness(1.35); }
+}
+
+@keyframes messageGlow {
+  from { opacity: .78; }
+  to { opacity: 1; }
+}
+
+@media (max-width: 600px) {
+  .tree-container {
+    height: 90svh;
+  }
+  .tree {
+    width: min(76vw, 320px);
+    height: min(55vh, 350px);
+  }
+}
+
+@media (min-width: 601px) and (max-width: 1024px) {
+  .tree {
+    width: min(58vw, 390px);
+    height: min(58vh, 430px);
+  }
+}
+
+@media (max-height: 520px) {
+  .tree-container { transform: scale(.72); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}
